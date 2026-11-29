@@ -10,6 +10,7 @@ import LabelWithDescription from '../LabelWithDescription/LabelWithDescription';
 import styles from './PathField.module.scss';
 import { useJsonStore } from '../../../store/useJsonStore';
 import { ClearFieldButton } from '../ClearFieldButton/ClearFieldButton';
+import { PathValue } from '../PathValue/PathValue';
 
 interface Props {
   name: string;
@@ -69,20 +70,6 @@ const PathField: FC<Props> = ({ name, value = [] }) => {
         />
         {isResetAvailable && <ClearFieldButton handleReset={handleReset} />}
       </div>
-    </div>
-  );
-};
-
-interface PathValueProps {
-  path: string[];
-}
-
-const PathValue: FC<PathValueProps> = ({ path }) => {
-  return (
-    <div className={styles.PathValue}>
-      {path.map((item) => (
-        <span key={item}>{item}.</span>
-      ))}
     </div>
   );
 };
