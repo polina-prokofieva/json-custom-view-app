@@ -1,35 +1,44 @@
 @use '../../../general.scss';
+@use '../../../variables.scss' as *;
 
 .PathField {
   @include general.field-with-label;
 
-  .valueAndField {
+  .inputBox {
+    @include general.field(false);
     display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.1em;
+    padding: 0.3em 0.4em 0.3em 1em;
     font-family: 'Courier New', Courier, monospace;
-    font-size: 1.1rem;
-    color: #666;
+    font-size: 1.2rem;
+    cursor: text;
 
-    & > input {
-      flex-grow: 1;
-      transition: all 2s ease-in-out;
+    &:focus-within {
+      border: 1px solid $header-bg-secondary;
+      box-shadow: 0 0 14px -5px $header-bg-secondary;
+      transition: all 0.5s ease-in;
     }
   }
 
-  .labelAndResetButton {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 0.5em;
+  // :global(#main) is needed to beat the global `#main input` styles
+  :global(#main) & .inputBox > input {
+    flex: 1 1 8ch;
+    min-width: 8ch;
+    padding: 0.3em 0 0.2em;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    font-size: inherit;
+    outline: none;
   }
 }
 
 .PathValue {
   display: flex;
-  justify-content: end;
   flex-wrap: wrap;
-  text-align: right;
-  margin-bottom: 0.2em;
-  line-height: 2;
+  color: #666;
+  line-height: 1.6;
 }
