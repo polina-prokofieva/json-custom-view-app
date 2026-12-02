@@ -3,12 +3,14 @@ import {
   KeyboardEvent,
   FC,
   useMemo,
+  useRef,
   useState,
 } from 'react';
-import { SmallButton } from '../../Button/Button';
 import LabelWithDescription from '../LabelWithDescription/LabelWithDescription';
 import styles from './PathField.module.scss';
 import { useJsonStore } from '../../../store/useJsonStore';
+import { ClearFieldButton } from '../ClearFieldButton/ClearFieldButton';
+import { PathValue } from '../PathValue/PathValue';
 
 interface Props {
   name: string;
@@ -20,8 +22,8 @@ const PathField: FC<Props> = ({ name, value = [] }) => {
 
   const [path, setPath] = useState(value);
   const [current, setCurrent] = useState('');
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const lastDot = useMemo(() => !!current.length, [current]);
   const isResetAvailable = useMemo(() => !!(path.length || current.length), [
     path,
     current,
@@ -31,6 +33,7 @@ const PathField: FC<Props> = ({ name, value = [] }) => {
     setCurrent('');
     setPath([]);
     updateSettings({ [name]: [] });
+    inputRef.current?.focus();
   };
 
   const handleChange = (evt: ChangeEvent<HTMLInputElement>) => {
@@ -48,21 +51,16 @@ const PathField: FC<Props> = ({ name, value = [] }) => {
 
   return (
     <div className={styles.PathField}>
-      <div className={styles.labelAndResetButton}>
-        <LabelWithDescription name={name} />
-        {isResetAvailable && (
-          <SmallButton
-            type='button'
-            label='Reset root'
-            handleClick={handleReset}
-          />
-        )}
-      </div>
-      <div className={styles.valueAndField}>
+      <LabelWithDescription name={name} />
+      <div
+        className={styles.inputBox}
+        onClick={() => inputRef.current?.focus()}
+      >
         {path && path.length ? (
-          <PathValue path={path} lastDot={lastDot} />
+          <PathValue path={path} />
         ) : null}
         <input
+          ref={inputRef}
           type='text'
           name={name}
           id={name}
@@ -70,26 +68,8 @@ const PathField: FC<Props> = ({ name, value = [] }) => {
           onChange={handleChange}
           onKeyDown={handleKeyDown}
         />
+        {isResetAvailable && <ClearFieldButton handleReset={handleReset} />}
       </div>
-    </div>
-  );
-};
-
-interface PathValueProps {
-  path: string[];
-  lastDot: boolean;
-}
-
-const PathValue: FC<PathValueProps> = ({ path, lastDot }) => {
-  return (
-    <div className={styles.PathValue}>
-      {path.map((item, idx) => (
-        <span key={item}>
-          {item}
-          {idx < path.length - 1 ? '.' : ''}
-        </span>
-      ))}
-      {lastDot ? '.' : ''}
     </div>
   );
 };

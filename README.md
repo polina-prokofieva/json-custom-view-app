@@ -16,7 +16,8 @@ Hands-on demo of the [json-custom-view](https://www.npmjs.com/package/json-custo
 - **Preview the result live** as you change the settings.
 - **Copy the `Settings` object** from the **object** tab, or edit it there directly as JSON.
 - **Download the transformed JSON** with the **Get transformed JSON** button.
-- **Pick up where you left off.** Your JSON and settings are saved in the browser, so you can restore them on your next visit.
+- **Clear error messages.** Invalid JSON sends you back to fix it, with your pasted text kept. A setting that doesn't fit the JSON, such as a `root` path that isn't there, is shown above the settings form.
+- **Pick up where you left off.** Your JSON and settings are saved in the browser, so you can restore them on your next visit. Loading a new JSON resets the settings.
 
 ## Using the settings
 
