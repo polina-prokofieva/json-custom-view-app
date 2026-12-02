@@ -22,7 +22,7 @@ const useGenerateJson = ({ json, mainRef }: Params): void => {
     const renderInfo: GenerateResultType = generate(json, mainNode, settings);
     update(renderInfo);
 
-    if (renderInfo.errors.length) {
+    if (renderInfo.errors.some((error) => error.type === 'data')) {
       navigate(`/${PROJECT_NAME}/upload-json-file`, { replace: true });
     }
   }, [json, mainRef, settings, update, navigate]);

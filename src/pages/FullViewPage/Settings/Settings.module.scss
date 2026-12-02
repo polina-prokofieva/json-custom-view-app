@@ -17,3 +17,14 @@
   justify-content: space-between;
   width: 100%;
 }
+
+.errors {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  width: 100%;
+}
+
+.errorMessage {
+  color: variables.$error-color;
+}

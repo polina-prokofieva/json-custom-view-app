@@ -8,6 +8,7 @@ import styles from './Settings.module.scss';
 import Button, { ButtonNavLink } from '../../../components/Button/Button';
 import { download } from '../../../utils/downloadFile';
 import { useJsonStore } from '../../../store/useJsonStore';
+import { useRenderStore } from '../../../store/useRenderStore';
 
 interface Props {
   data: string;
@@ -15,6 +16,8 @@ interface Props {
 
 const Settings: FC<Props> = ({ data }) => {
   const settings = useJsonStore((state) => state.settings);
+  const renderErrors = useRenderStore((state) => state.errors);
+  const settingsErrors = renderErrors.filter(({ type }) => type !== 'data');
 
   const [activeTab, setActiveTab] = useState<SettingsTabType>('form');
   const handleClick = () => {
@@ -26,6 +29,15 @@ const Settings: FC<Props> = ({ data }) => {
     <>
       <SettingsHeader activeTab={activeTab} setActiveTab={setActiveTab} />
       <div className={styles.body}>
+        {settingsErrors.length ? (
+          <div className={styles.errors}>
+            {settingsErrors.map(({ message }, index) => (
+              <div key={index} className={styles.errorMessage}>
+                {message}
+              </div>
+            ))}
+          </div>
+        ) : null}
         {activeTab === 'form' && (
           <SettingsForm />
         )}

@@ -60,9 +60,9 @@ const UploadFilePage: FC = () => {
     >
       <>
         {renderErrors?.length ? (
-          renderErrors.map((errorMessage) => (
-          <div className={styles.errorMessage}>
-            {errorMessage}
+          renderErrors.map(({ message }, index) => (
+          <div key={index} className={styles.errorMessage}>
+            {message}
           </div>))
         ) : null}
         <div className={styles.UploadFile}>
