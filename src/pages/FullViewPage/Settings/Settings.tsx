@@ -9,6 +9,7 @@ import Button, { ButtonNavLink } from '../../../components/Button/Button';
 import { download } from '../../../utils/downloadFile';
 import { useJsonStore } from '../../../store/useJsonStore';
 import { useRenderStore } from '../../../store/useRenderStore';
+import { ErrorMessages } from '../../../components/ErrorMessages/ErrorMessages';
 
 interface Props {
   data: string;
@@ -29,15 +30,7 @@ const Settings: FC<Props> = ({ data }) => {
     <>
       <SettingsHeader activeTab={activeTab} setActiveTab={setActiveTab} />
       <div className={styles.body}>
-        {settingsErrors.length ? (
-          <div className={styles.errors}>
-            {settingsErrors.map(({ message }, index) => (
-              <div key={index} className={styles.errorMessage}>
-                {message}
-              </div>
-            ))}
-          </div>
-        ) : null}
+        <ErrorMessages errors={settingsErrors} />
         {activeTab === 'form' && (
           <SettingsForm />
         )}

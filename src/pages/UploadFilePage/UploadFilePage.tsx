@@ -5,6 +5,7 @@ import PutJsonLayout from '../../layouts/PutJsonLayout/PutJsonLayout';
 import { useJsonStore } from '../../store/useJsonStore';
 import styles from './UploadFilePage.module.scss';
 import { useRenderStore } from '../../store/useRenderStore';
+import { ErrorMessages } from '../../components/ErrorMessages/ErrorMessages';
 
 const UploadFilePage: FC = () => {
   const saveMainJson = useJsonStore((state) => state.saveMainJson);
@@ -59,12 +60,7 @@ const UploadFilePage: FC = () => {
       handleSubmit={handleSubmit}
     >
       <>
-        {renderErrors?.length ? (
-          renderErrors.map(({ message }, index) => (
-          <div key={index} className={styles.errorMessage}>
-            {message}
-          </div>))
-        ) : null}
+        <ErrorMessages errors={renderErrors} />
         <div className={styles.UploadFile}>
           <div className={styles.uploadText} onClick={handleCaptureClick}>
             Drag and drop .json file here or{' '}
