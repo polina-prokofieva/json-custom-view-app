@@ -19,11 +19,13 @@ type Actions = {
 
 type JsonStore = State & Actions;
 
+const defaultSettings: SettingsType = {};
+
 export const useJsonStore = create<JsonStore>()(
   devtools(
     (set, get) => ({
       mainJson: null,
-      settings: {},
+      settings: defaultSettings,
 
       loadMainJson: async () => {
         const mainJson = await persistenceService.loadMainJson();
@@ -32,8 +34,15 @@ export const useJsonStore = create<JsonStore>()(
 
       saveMainJson: async (data) => {
         try {
-          await persistenceService.saveMainJson(data);
-          set({ mainJson: data }, undefined, 'saveMainJson');
+          await Promise.all([
+            persistenceService.saveMainJson(data),
+            persistenceService.saveSettings(defaultSettings),
+          ]);
+          set(
+            { mainJson: data, settings: defaultSettings },
+            undefined,
+            'saveMainJson'
+          );
           return true;
 
         } catch (error) {
