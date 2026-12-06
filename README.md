@@ -2,6 +2,7 @@
 
 [![Build and Deploy](https://github.com/polina-prokofieva/json-custom-view-app/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/polina-prokofieva/json-custom-view-app/actions/workflows/deploy.yml)
 [![json-custom-view on npm](https://img.shields.io/npm/v/json-custom-view.svg?label=json-custom-view)](https://www.npmjs.com/package/json-custom-view)
+[![Sponsor](https://img.shields.io/github/sponsors/polina-prokofieva?label=Sponsor&logo=GitHub)](https://github.com/sponsors/polina-prokofieva)
 
 **[Open the live demo](https://polina-prokofieva.github.io/json-custom-view-app/)**
 
