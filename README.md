@@ -1,14 +1,14 @@
-# JSON Custom View Demo Application
+# json-custom-view demo app
 
 [![Build and Deploy](https://github.com/polina-prokofieva/json-custom-view-app/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/polina-prokofieva/json-custom-view-app/actions/workflows/deploy.yml)
 [![json-custom-view on npm](https://img.shields.io/npm/v/json-custom-view.svg?label=json-custom-view)](https://www.npmjs.com/package/json-custom-view)
 [![Sponsor](https://img.shields.io/github/sponsors/polina-prokofieva?label=Sponsor&logo=GitHub)](https://github.com/sponsors/polina-prokofieva)
 
-**[Open the live demo](https://polina-prokofieva.github.io/json-custom-view-app/)**
+Live playground for [json-custom-view](https://github.com/polina-prokofieva/json-custom-view), a customizable JSON viewer that renders JSON as a collapsible tree or tables. Paste or upload your JSON, change the settings and see the result right away, then copy the generated `Settings` object into your own project.
 
-Hands-on demo of the [json-custom-view](https://www.npmjs.com/package/json-custom-view) package. Load your JSON, adjust the settings and see the result right away, then reuse the generated `Settings` object in your own project.
+**[Open the live demo](https://polina-prokofieva.github.io/json-custom-view-app/)** · [Library on GitHub](https://github.com/polina-prokofieva/json-custom-view) · [`json-custom-view` on npm](https://www.npmjs.com/package/json-custom-view) · [`@json-custom-view/react` on npm](https://www.npmjs.com/package/@json-custom-view/react)
 
-![The demo app: rendered JSON on the left, the settings form on the right](docs/screenshot.png)
+[![The demo app: turning on isFormatKeys and setting nullAppearence changes the rendered JSON tree](docs/demo.gif)](https://polina-prokofieva.github.io/json-custom-view-app/)
 
 ## Features
 
@@ -72,3 +72,4 @@ Every push to `main` builds the app and deploys it to GitHub Pages.
 - [Live demo](https://polina-prokofieva.github.io/json-custom-view-app/)
 - [json-custom-view documentation](https://www.npmjs.com/package/json-custom-view)
 - [json-custom-view Git repository](https://github.com/polina-prokofieva/json-custom-view)
+- [@json-custom-view/react](https://www.npmjs.com/package/@json-custom-view/react), the React component
