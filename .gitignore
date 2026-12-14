@@ -26,3 +26,5 @@ dist
 
 **/*.module.d.scss.ts
 **/*.module.scss.d.ts
+
+*.tsbuildinfo
